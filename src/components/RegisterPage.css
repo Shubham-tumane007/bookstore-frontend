@@ -1,0 +1,134 @@
+/* 🌈 Background Animation */
+.register-container {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.animated-bg {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 30%, #00c6ff, transparent 25%),
+              radial-gradient(circle at 80% 70%, #ff7eb3, transparent 25%),
+              radial-gradient(circle at 50% 90%, #8a2be2, transparent 25%);
+  filter: blur(140px);
+  animation: moveGradient 15s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes moveGradient {
+  0% { transform: translate(0%, 0%) scale(1); }
+  50% { transform: translate(-10%, -10%) scale(1.3); }
+  100% { transform: translate(10%, 10%) scale(1); }
+}
+
+/* 🧊 Glassmorphism Card */
+.register-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  color: #111;
+  transition: all 0.4s ease;
+}
+
+.register-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 📝 Form Styles */
+.register-title {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.register-form .form-group {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+
+.register-form label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.register-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+}
+
+/* 💫 Button */
+.register-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  border: none;
+  padding: 12px 0;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  font-size: 1rem;
+}
+
+.register-btn:hover {
+  background: linear-gradient(90deg, #00c6ff, #007bff);
+  transform: scale(1.05);
+}
+
+/* ✅ Status Message */
+.status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.status.success {
+  color: #00c851;
+}
+
+.status.error {
+  color: #ff4444;
+}
+
+/* 🔗 Login Link */
+.login-link {
+  margin-top: 1.5rem;
+  color: #111;
+  font-size: 0.95rem;
+}
+
+.login-link a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
