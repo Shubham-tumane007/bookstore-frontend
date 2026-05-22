@@ -16,7 +16,7 @@ function RegisterPage() {
             const response = await fetch('http://localhost:8080/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
+                body: JSON.stringify({ username: username, password: password })
             });
 
             if (response.ok) {
@@ -25,7 +25,15 @@ function RegisterPage() {
                     navigate('/login');
                 }, 2000);
             } else {
-                const errorMessage = await response.text();
+                // ✅ Robust Fix: Safely parse backend errors whether they are JSON or Text
+                let errorMessage = 'Registration failed.';
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.message || JSON.stringify(errorData);
+                } catch {
+                    // Fallback to text reading if the response isn't JSON
+                    errorMessage = await response.text();
+                }
                 throw new Error(errorMessage);
             }
         } catch (error) {

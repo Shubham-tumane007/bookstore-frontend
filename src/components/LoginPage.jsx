@@ -21,6 +21,7 @@ function LoginPage() {
 
       if (response.ok) {
         const data = await response.json();
+       const token = data.jwt || data.token;
         localStorage.setItem("jwtToken", data.token);
         localStorage.setItem("userRole", data.roles[0]);
         localStorage.setItem("username", data.username);
